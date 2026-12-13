@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
- const ProtectedRoute = ({ children }) => {
+export default function ProtectedRoute({ children }) {
     const router = useRouter();
 
     const { data: session, isPending } = authClient.useSession();
@@ -31,5 +32,3 @@ import { authClient } from "@/lib/auth-client";
 
     return children;
 }
-
-export default ProtectedRoute;
