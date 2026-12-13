@@ -1,0 +1,147 @@
+
+"use client";
+
+import { useState } from "react";
+import ProtectedRoute from "@/components/ProtectedRoute";
+
+ const AddBookPage = () => {
+    const [title, setTitle] = useState("");
+    const [author, setAuthor] = useState("");
+    const [image, setImage] = useState("");
+    const [category, setCategory] = useState("");
+    const [description, setDescription] = useState("");
+
+
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        const response = await fetch("http://localhost:5000/books", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                title,
+                author,
+                image,
+                category,
+                description,
+            }),
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Book added successfully!");
+        } else {
+            alert(result.message);
+        }
+    };
+
+
+
+    return (
+        <ProtectedRoute>
+            <div className="min-h-screen bg-green-50 px-4 py-12">
+                <div className="mx-auto max-w-2xl rounded-xl bg-white p-8 shadow-md">
+                    <h1 className="mb-2 text-center text-3xl font-bold text-green-800">
+                        Add a New Book
+                    </h1>
+
+                    <p className="mb-8 text-center text-gray-600">
+                        Fill in the details to add a new book.
+                    </p>
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
+
+                        <div>
+                            <label className="mb-2 block font-semibold">
+                                Book Title
+                            </label>
+                            <input
+                                type="text"
+                                value={title}
+                                onChange={(e) => setTitle(e.target.value)}
+                                placeholder="Enter book title"
+                                required
+                                className="w-full rounded-lg border p-3 outline-none focus:border-green-600"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block font-semibold">
+                                Author Name
+                            </label>
+                            <input
+                                type="text"
+                                value={author}
+                                onChange={(e) => setAuthor(e.target.value)}
+                                placeholder="Enter author name"
+                                required
+                                className="w-full rounded-lg border p-3 outline-none focus:border-green-600"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block font-semibold">
+                                Book Image URL
+                            </label>
+                            <input
+                                type="url"
+                                value={image}
+                                onChange={(e) => setImage(e.target.value)}
+                                placeholder="Enter image URL"
+                                required
+                                className="w-full rounded-lg border p-3 outline-none focus:border-green-600"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block font-semibold">
+                                Category
+                            </label>
+                            <select
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                                required
+                                className="w-full rounded-lg border p-3 outline-none focus:border-green-600"
+                            >
+                                <option value="">Select a category</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="History">History</option>
+                                <option value="Islamic">Islamic</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block font-semibold">
+                                Description
+                            </label>
+                            <textarea
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
+                                placeholder="Write a short description"
+                                rows="4"
+                                required
+                                className="w-full rounded-lg border p-3 outline-none focus:border-green-600"
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            className="w-full rounded-lg bg-green-700 py-3 font-bold text-white transition hover:bg-green-800"
+                        >
+                            Add Book
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </ProtectedRoute>
+    );
+}
+export default AddBookPage;
