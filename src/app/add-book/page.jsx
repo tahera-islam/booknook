@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { authClient } from "@/lib/auth-client";
 
  const AddBookPage = () => {
     const [title, setTitle] = useState("");
@@ -13,31 +13,42 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 
 
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
 
-        const response = await fetch("http://localhost:5000/books", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                title,
-                author,
-                image,
-                category,
-                description,
-            }),
-        });
+     const handleSubmit = async (e) => {
+         e.preventDefault();
 
-        const result = await response.json();
+         // Get JWT Token
+         const { data, error } = await authClient.token();
 
-        if (response.ok) {
-            alert("Book added successfully!");
-        } else {
-            alert(result.message);
-        }
-    };
+         if (error || !data?.token) {
+             console.log("Token Error:", error);
+             return;
+         }
+
+         // Send book data with JWT Token
+         const response = await fetch("http://localhost:5000/books", {
+             method: "POST",
+             headers: {
+                 "Content-Type": "application/json",
+                 "Authorization": `Bearer ${data.token}`,
+             },
+             body: JSON.stringify({
+                 title,
+                 author,
+                 image,
+                 category,
+                 description,
+             }),
+         });
+
+         const result = await response.json();
+
+         if (response.ok) {
+             alert("Book added successfully!");
+         } else {
+             alert(result.message);
+         }
+     };
 
 
 
