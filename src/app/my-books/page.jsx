@@ -1,10 +1,10 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
+import Link from "next/link";
 
 const MyBooksPage = () => {
     const [books, setBooks] = useState([]);
@@ -77,6 +77,15 @@ const MyBooksPage = () => {
                                     <p className="text-gray-600">
                                         Category: {book.category}
                                     </p>
+
+                                    <div className="mt-4">
+                                        <Link
+                                            href={`/edit-book/${book._id}`}
+                                            className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
+                                        >
+                                            Edit
+                                        </Link>
+                                    </div>
                                 </div>
                             ))}
                         </div>
