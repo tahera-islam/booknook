@@ -4,51 +4,52 @@ import { useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { authClient } from "@/lib/auth-client";
 
- const AddBookPage = () => {
+const AddBookPage = () => {
     const [title, setTitle] = useState("");
     const [author, setAuthor] = useState("");
     const [image, setImage] = useState("");
     const [category, setCategory] = useState("");
     const [description, setDescription] = useState("");
+    const [totalCopies, setTotalCopies] = useState(1);
 
 
 
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-     const handleSubmit = async (e) => {
-         e.preventDefault();
+        // Get JWT Token
+        const { data, error } = await authClient.token();
 
-         // Get JWT Token
-         const { data, error } = await authClient.token();
+        if (error || !data?.token) {
+            console.log("Token Error:", error);
+            return;
+        }
 
-         if (error || !data?.token) {
-             console.log("Token Error:", error);
-             return;
-         }
+        // Send book data with JWT Token
+        const response = await fetch("http://localhost:5000/books", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${data.token}`,
+            },
+            body: JSON.stringify({
+                title,
+                author,
+                image,
+                category,
+                description,
+                totalCopies: Number(totalCopies),
+            }),
+        });
 
-         // Send book data with JWT Token
-         const response = await fetch("http://localhost:5000/books", {
-             method: "POST",
-             headers: {
-                 "Content-Type": "application/json",
-                 "Authorization": `Bearer ${data.token}`,
-             },
-             body: JSON.stringify({
-                 title,
-                 author,
-                 image,
-                 category,
-                 description,
-             }),
-         });
+        const result = await response.json();
 
-         const result = await response.json();
-
-         if (response.ok) {
-             alert("Book added successfully!");
-         } else {
-             alert(result.message);
-         }
-     };
+        if (response.ok) {
+            alert("Book added successfully!");
+        } else {
+            alert(result.message);
+        }
+    };
 
 
 
@@ -122,10 +123,26 @@ import { authClient } from "@/lib/auth-client";
                                 <option value="Fiction">Fiction</option>
                                 <option value="Science">Science</option>
                                 <option value="History">History</option>
-                                <option value="Islamic">Islamic</option>
-                                <option value="Technology">Technology</option>
-                                <option value="Other">Other</option>
+                                <option value="Kids">Kids</option>
+                                <option value="Others">Others</option>
                             </select>
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block font-semibold">
+                                Total Copies
+                            </label>
+
+                            <input
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={totalCopies}
+                                onChange={(e) => setTotalCopies(e.target.value)}
+                                placeholder="Enter total copies"
+                                required
+                                className="w-full rounded-lg border p-3 outline-none focus:border-green-600"
+                            />
                         </div>
 
                         <div>
