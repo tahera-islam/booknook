@@ -9,6 +9,7 @@ import Link from "next/link";
 const MyBooksPage = () => {
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [selectedBook, setSelectedBook] = useState(null);
 
     useEffect(() => {
         const getMyBooks = async () => {
@@ -36,6 +37,35 @@ const MyBooksPage = () => {
 
         getMyBooks();
     }, []);
+
+
+    const handleDelete = async () => {
+        const { data, error } = await authClient.token();
+
+        if (error || !data?.token) {
+            console.log("Token Error:", error);
+            return;
+        }
+
+        const response = await fetch(
+            `http://localhost:5000/books/${selectedBook._id}`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${data.token}`,
+                },
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+            setBooks(books.filter((book) => book._id !== selectedBook._id));
+            setSelectedBook(null);
+        } else {
+            console.log("Delete Error:", result);
+        }
+    };
 
     return (
         <ProtectedRoute>
@@ -78,13 +108,20 @@ const MyBooksPage = () => {
                                         Category: {book.category}
                                     </p>
 
-                                    <div className="mt-4">
+                                    <div className="mt-4 flex gap-3">
                                         <Link
                                             href={`/edit-book/${book._id}`}
                                             className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700"
                                         >
                                             Edit
                                         </Link>
+
+                                        <button
+                                            onClick={() => setSelectedBook(book)}
+                                            className="rounded-lg bg-red-600 px-5 py-2 font-semibold text-white hover:bg-red-700"
+                                        >
+                                            Delete
+                                        </button>
                                     </div>
                                 </div>
                             ))}
@@ -92,6 +129,37 @@ const MyBooksPage = () => {
                     )}
                 </div>
             </div>
+
+            {selectedBook && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
+                    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+                        <h2 className="mb-3 text-2xl font-bold text-red-600">
+                            Delete Book?
+                        </h2>
+
+                        <p className="mb-6 text-gray-600">
+                            Are you sure you want to delete "{selectedBook.title}"?
+                            This action cannot be undone.
+                        </p>
+
+                        <div className="flex justify-end gap-3">
+                            <button
+                                onClick={() => setSelectedBook(null)}
+                                className="rounded-lg bg-gray-200 px-5 py-2 font-semibold text-gray-700 hover:bg-gray-300"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                onClick={handleDelete}
+                                className="rounded-lg bg-red-600 px-5 py-2 font-semibold text-white hover:bg-red-700"
+                            >
+                                Confirm Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </ProtectedRoute>
     );
 };
