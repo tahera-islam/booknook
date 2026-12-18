@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -24,6 +23,15 @@ export default function LoginPage() {
             alert(error.message);
             return;
         }
+        const { data: tokenData, error: tokenError } =
+            await authClient.token();
+
+        if (tokenError) {
+            console.log(tokenError);
+            return;
+        }
+
+        console.log("JWT Token:", tokenData.token);
 
         alert("Login successful!");
         router.push("/");

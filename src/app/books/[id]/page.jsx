@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import { authClient } from "@/lib/auth-client";
 
 const BookDetailsContent = () => {
     const params = useParams();
@@ -11,6 +11,40 @@ const BookDetailsContent = () => {
 
     const [book, setBook] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [showBorrowModal, setShowBorrowModal] = useState(false);
+    const [returnDate, setReturnDate] = useState("");
+
+    const handleBorrow = async () => {
+        const { data: tokenData, error: tokenError } =
+            await authClient.token();
+
+        if (tokenError || !tokenData?.token) {
+            alert("Please login first!");
+            return;
+        }
+
+        const response = await fetch("http://localhost:5000/borrows", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${tokenData.token}`,
+            },
+            body: JSON.stringify({
+                bookId: book._id,
+                returnDate,
+            }),
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            setShowBorrowModal(false);
+            setReturnDate("");
+            alert("Book borrowed successfully!");
+        } else {
+            alert(result.message);
+        }
+    };
 
     useEffect(() => {
         const getBook = async () => {
@@ -66,6 +100,14 @@ const BookDetailsContent = () => {
                         </p>
 
                         <p className="mb-3 text-gray-700">
+                            <strong>Total Copies:</strong> {book.totalCopies}
+                        </p>
+
+                        <p className="mb-3 text-gray-700">
+                            <strong>Available Copies:</strong> {book.availableCopies}
+                        </p>
+
+                        <p className="mb-3 text-gray-700">
                             <strong>Description:</strong>
                             <br />
                             {book.description}
@@ -86,14 +128,62 @@ const BookDetailsContent = () => {
                         </p>
 
                         <button
-                            disabled
-                            className="mt-6 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white opacity-60"
+                            onClick={() => setShowBorrowModal(true)}
+                            disabled={book.availableCopies < 1}
+                            className="mt-6 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                            Borrow Book
+                            {book.availableCopies < 1 ? "Unavailable" : "Borrow Book"}
                         </button>
                     </div>
                 </div>
             </div>
+            {showBorrowModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
+
+                    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+
+                        <h2 className="mb-5 text-2xl font-bold text-green-800">
+                            Borrow Book
+                        </h2>
+
+                        <p className="mb-2 font-medium text-gray-700">
+                            Book Title: {book.title}
+                        </p>
+
+                        <label className="mb-2 block font-medium text-gray-700">
+                            Return Date
+                        </label>
+
+                        <input
+                            type="date"
+                            value={returnDate}
+                            onChange={(e) => setReturnDate(e.target.value)}
+                            min={new Date().toISOString().split("T")[0]}
+                            className="w-full rounded-lg border p-3"
+                        />
+
+                        <div className="mt-6 flex justify-end gap-3">
+
+                            <button
+                                onClick={() => setShowBorrowModal(false)}
+                                className="rounded-lg bg-gray-200 px-5 py-2 font-semibold"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={handleBorrow}
+                                disabled={!returnDate}
+                                className="rounded-lg bg-green-700 px-5 py-2 font-semibold text-white disabled:opacity-50"
+                            >
+                                Confirm Borrow
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            )}
+
         </main>
     );
 };
