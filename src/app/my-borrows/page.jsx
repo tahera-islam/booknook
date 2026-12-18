@@ -37,6 +37,42 @@ const MyBorrowsPage = () => {
         getMyBorrows();
     }, []);
 
+
+    const handleReturn = async (borrowId) => {
+        const { data: tokenData, error: tokenError } =
+            await authClient.token();
+
+        if (tokenError || !tokenData?.token) {
+            alert("Please login first!");
+            return;
+        }
+
+        const response = await fetch(
+            `http://localhost:5000/borrows/${borrowId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    Authorization: `Bearer ${tokenData.token}`,
+                },
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+            setBorrows((previousBorrows) =>
+                previousBorrows.filter(
+                    (borrow) => borrow._id !== borrowId
+                )
+            );
+
+            alert("Book returned successfully!");
+        } else {
+            alert(result.message);
+        }
+    };
+
+
     if (loading) {
         return <p className="text-center py-10">Loading borrowed books...</p>;
     }
@@ -86,6 +122,15 @@ const MyBorrowsPage = () => {
                                 <p className="text-sm text-green-600 mt-1">
                                     Status: {borrow.status}
                                 </p>
+
+                                {borrow.status === "borrowed" && (
+                                    <button
+                                        onClick={() => handleReturn(borrow._id)}
+                                        className="mt-3 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg"
+                                    >
+                                        Return Book
+                                    </button>
+                                )}
                             </div>
                         </div>
                     ))}
