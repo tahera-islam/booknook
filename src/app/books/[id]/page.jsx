@@ -17,6 +17,7 @@ const BookDetailsContent = () => {
     const handleBorrow = async () => {
         const { data: tokenData, error: tokenError } =
             await authClient.token();
+        console.log("My JWT Token:", tokenData.token);
 
         if (tokenError || !tokenData?.token) {
             alert("Please login first!");
