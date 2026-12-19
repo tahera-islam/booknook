@@ -89,52 +89,62 @@ const MyBorrowsPage = () => {
                     You have not borrowed any books yet.
                 </p>
             ) : (
-                <div className="space-y-4">
-                    {borrows.map((borrow) => (
-                        <div
-                            key={borrow._id}
-                            className="border rounded-lg p-4 flex gap-4 items-center"
-                        >
+                <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-200">
+                        <thead className="bg-blue-100">
+                            <tr>
+                                <th className="border p-3">Image</th>
+                                <th className="border p-3">Book Title</th>
+                                <th className="border p-3">Borrow Date</th>
+                                <th className="border p-3">Return Date</th>
+                                <th className="border p-3">Status</th>
+                                <th className="border p-3">Action</th>
+                            </tr>
+                        </thead>
 
-                            <Image
-                                src={borrow.bookImage}
-                                alt={borrow.bookTitle}
-                                width={80}
-                                height={112}
-                                className="w-20 h-28 object-cover rounded"
-                            />
+                        <tbody>
+                            {borrows.map((borrow) => (
+                                <tr key={borrow._id} className="text-center">
+                                    <td className="border p-3">
+                                        <Image
+                                            src={borrow.bookImage}
+                                            alt={borrow.bookTitle}
+                                            width={60}
+                                            height={80}
+                                            className="mx-auto w-14 h-20 object-cover rounded"
+                                        />
+                                    </td>
 
+                                    <td className="border p-3 font-semibold">
+                                        {borrow.bookTitle}
+                                    </td>
 
-                            <div>
-                                <h2 className="font-bold text-lg">
-                                    {borrow.bookTitle}
-                                </h2>
+                                    <td className="border p-3">
+                                        {new Date(borrow.borrowDate).toLocaleDateString()}
+                                    </td>
 
-                                <p>
-                                    Borrow Date:{" "}
-                                    {new Date(borrow.borrowDate).toLocaleDateString()}
-                                </p>
+                                    <td className="border p-3">
+                                        {new Date(borrow.returnDate).toLocaleDateString()}
+                                    </td>
 
-                                <p>
-                                    Return Date:{" "}
-                                    {new Date(borrow.returnDate).toLocaleDateString()}
-                                </p>
+                                    <td className="border p-3">
+                                        {borrow.status}
+                                    </td>
 
-                                <p className="text-sm text-green-600 mt-1">
-                                    Status: {borrow.status}
-                                </p>
-
-                                {borrow.status === "borrowed" && (
-                                    <button
-                                        onClick={() => handleReturn(borrow._id)}
-                                        className="mt-3 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg"
-                                    >
-                                        Return Book
-                                    </button>
-                                )}
-                            </div>
-                        </div>
-                    ))}
+                                    <td className="border p-3">
+                                        {borrow.status === "borrowed" && (
+                                            <button
+                                                onClick={() => handleReturn(borrow._id)}
+                                                className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg"
+                                            >
+                                                Return Book
+                                            </button>
+                                        )}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
         </main>
