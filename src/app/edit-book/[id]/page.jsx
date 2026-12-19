@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState, Suspense } from "react";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 const EditBookContent = () => {
     const params = useParams();
@@ -83,14 +84,10 @@ const EditBookContent = () => {
 
         const result = await response.json();
 
-        console.log("Book ID:", bookId);
-        console.log("Response Status:", response.status);
-        console.log("Book Data:", result);
-
         if (response.ok) {
-            alert("Book updated successfully!");
+            toast.success("Book updated successfully!");
         } else {
-            alert(result.message);
+            toast.error(result.message);
         }
     };
 

@@ -4,6 +4,7 @@ import { useEffect , useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { toast } from "sonner";
 
 const LoginPage = () => {
     useEffect(() => {
@@ -24,7 +25,7 @@ const LoginPage = () => {
         });
 
         if (error) {
-            alert(error.message);
+            toast.error(error.message);
             return;
         }
         const { data: tokenData, error: tokenError } =
@@ -35,9 +36,9 @@ const LoginPage = () => {
             return;
         }
 
-        console.log("JWT Token:", tokenData.token);
+        
 
-        alert("Login successful!");
+        toast.success("Login successful!");
         router.push("/");
     }
 

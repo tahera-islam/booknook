@@ -4,6 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 const BookDetailsContent = () => {
     const params = useParams();
@@ -17,10 +18,10 @@ const BookDetailsContent = () => {
     const handleBorrow = async () => {
         const { data: tokenData, error: tokenError } =
             await authClient.token();
-        console.log("My JWT Token:", tokenData.token);
+
 
         if (tokenError || !tokenData?.token) {
-            alert("Please login first!");
+            toast.error("Please login first!");
             return;
         }
 
@@ -41,9 +42,9 @@ const BookDetailsContent = () => {
         if (response.ok) {
             setShowBorrowModal(false);
             setReturnDate("");
-            alert("Book borrowed successfully!");
+            toast.success("Book borrowed successfully!");
         } else {
-            alert(result.message);
+            toast.error(result.message);
         }
     };
 

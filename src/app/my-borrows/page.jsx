@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
+import { toast } from "sonner";
 
 const MyBorrowsPage = () => {
     const [borrows, setBorrows] = useState([]);
@@ -43,7 +44,7 @@ const MyBorrowsPage = () => {
             await authClient.token();
 
         if (tokenError || !tokenData?.token) {
-            alert("Please login first!");
+            toast.error("Please login first!");
             return;
         }
 
@@ -66,9 +67,9 @@ const MyBorrowsPage = () => {
                 )
             );
 
-            alert("Book returned successfully!");
+            toast.success("Book returned successfully!");
         } else {
-            alert(result.message);
+            toast.error(result.message);
         }
     };
 

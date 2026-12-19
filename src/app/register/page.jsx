@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 const RegisterPage = () => {
     useEffect(() => {
@@ -25,11 +26,11 @@ const RegisterPage = () => {
         });
 
         if (error) {
-            alert(error.message);
+            toast.error(error.message);
             return;
         }
 
-        alert("Registration successful!");
+        toast.success("Registration successful!");
         router.push("/");
     }
 

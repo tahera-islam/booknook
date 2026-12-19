@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 
 const AddBookPage = () => {
@@ -51,9 +52,9 @@ const AddBookPage = () => {
         const result = await response.json();
 
         if (response.ok) {
-            alert("Book added successfully!");
+            toast.success("Book added successfully!");
         } else {
-            alert(result.message);
+            toast.error(result.message);
         }
     };
 
