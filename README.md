@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BookNook – Online Library Management System
+
+BookNook is an online library management platform where users can explore books, add their own books, borrow books, and manage their borrowed books.
+
+## Live Website
+
+Coming Soon – Website will be deployed soon.
+
+## Technologies Used
+
+- Next.js
+- React
+- Tailwind CSS
+- Node.js
+- Express.js
+- MongoDB
+- Better Auth
+- JWT Authentication
+
+## Key Features
+
+1. **User Authentication:** Users can register and log in securely.
+2. **Browse Books:** Explore all available books and view book details.
+3. **Add Books:** Logged-in users can add new books to the library.
+4. **My Books:** Users can view, edit, and delete their own added books.
+5. **Borrow Books:** Users can borrow available books.
+6. **My Borrows:** Users can view their borrowed books in a table.
+7. **Return Books:** Users can return borrowed books.
+8. **Copy Management:** Available book copies are automatically updated when books are borrowed or returned.
+9. **Protected Routes:** Private pages and APIs require authentication.
+10. **Toast Notifications:** Users receive success and error notifications.
 
 ## Getting Started
 
-First, run the development server:
+First, clone the repository:
+
+```bash
+git clone https://github.com/tahera-islam/booknook.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd booknook
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Backend Repository
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+[BookNook Server](https://github.com/tahera-islam/booknook-server)
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+BookNook Project
