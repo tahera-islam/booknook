@@ -1,6 +1,7 @@
 import HeroSection from "@/components/home/HeroSection";
 import NewArrivals from "@/components/home/NewArrivals";
 import FeaturedCategories from "@/components/home/FeaturedCategories";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <HeroSection />
       <NewArrivals />
       <FeaturedCategories />
+      <WhyChooseUs />
     </main>
   );
 }
