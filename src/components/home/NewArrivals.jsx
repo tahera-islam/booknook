@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function NewArrivals() {
+const NewArrivals = () => {
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -106,3 +106,5 @@ export default function NewArrivals() {
         </section>
     );
 }
+
+export default NewArrivals;
