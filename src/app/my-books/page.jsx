@@ -12,6 +12,7 @@ const MyBooksPage = () => {
     const [selectedBook, setSelectedBook] = useState(null);
 
     useEffect(() => {
+        document.title = "BookNook | My Books";
         const getMyBooks = async () => {
             const { data, error } = await authClient.token();
 

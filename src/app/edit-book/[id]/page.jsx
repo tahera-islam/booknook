@@ -28,6 +28,7 @@ const EditBookContent = () => {
 
             if (response.ok) {
                 setBook(result);
+                document.title = `BookNook | Edit ${result.title}`;
 
                 setTitle(result.title);
                 setAuthor(result.author);

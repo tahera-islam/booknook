@@ -57,6 +57,7 @@ const BookDetailsContent = () => {
 
             if (response.ok) {
                 setBook(result);
+                document.title = `BookNook | ${result.title}`;
             }
 
             setLoading(false);

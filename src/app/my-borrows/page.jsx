@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,6 +9,7 @@ const MyBorrowsPage = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        document.title = "BookNook | My Borrows";
         const getMyBorrows = async () => {
             const { data: tokenData, error: tokenError } =
                 await authClient.token();

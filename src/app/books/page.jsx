@@ -9,6 +9,7 @@ const BooksPage = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        document.title = "BookNook | All Books";
         const getBooks = async () => {
             const response = await fetch("http://localhost:5000/books");
             const result = await response.json();

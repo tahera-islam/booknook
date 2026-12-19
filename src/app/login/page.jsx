@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect , useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-export default function LoginPage() {
+const LoginPage = () => {
+    useEffect(() => {
+        document.title = "BookNook | Login";
+    }, []);
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
@@ -100,3 +104,4 @@ export default function LoginPage() {
         </div>
     );
 }
+export default LoginPage;

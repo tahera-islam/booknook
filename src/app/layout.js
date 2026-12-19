@@ -15,7 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "BookNook | A Small Online Library",
+  title: {
+    default: "BookNook | Home",
+    template: "BookNook | %s",
+  },
   description:
     "Discover, explore, and borrow your favorite books with BookNook.",
 };
