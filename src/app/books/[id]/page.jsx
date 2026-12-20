@@ -26,7 +26,7 @@ const BookDetailsContent = () => {
             return;
         }
 
-        const response = await fetch(`${API_URL}/books/${id}`, {
+        const response = await fetch(`${API_URL}/books/${bookId}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
