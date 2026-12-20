@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect , useState } from "react";
+import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -19,10 +19,15 @@ const LoginPage = () => {
     async function handleLogin(e) {
         e.preventDefault();
 
+        console.log("LOGIN BUTTON CLICKED");
+
         const { data, error } = await authClient.signIn.email({
             email,
             password,
         });
+
+        console.log("LOGIN DATA:", data);
+        console.log("LOGIN ERROR:", error);
 
         if (error) {
             toast.error(error.message);
@@ -32,11 +37,11 @@ const LoginPage = () => {
             await authClient.token();
 
         if (tokenError) {
-            console.log(tokenError);
+            toast.error("Token Error: " + tokenError.message);
             return;
         }
 
-        
+
 
         toast.success("Login successful!");
         router.push("/");
