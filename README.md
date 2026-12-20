@@ -4,8 +4,7 @@ BookNook is an online library management platform where users can explore books,
 
 ## Live Website
 
-Coming Soon – Website will be deployed soon.
-
+[Live Website](https://booknook-navy.vercel.app/)
 ## Technologies Used
 
 - Next.js
