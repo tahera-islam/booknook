@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
-
+import API_URL from "@/lib/api";
 
 const AddBookPage = () => {
     useEffect(() => {
@@ -33,7 +33,7 @@ const AddBookPage = () => {
         }
 
         // Send book data with JWT Token
-        const response = await fetch("http://localhost:5000/books", {
+        const response = await fetch(`${API_URL}/books`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

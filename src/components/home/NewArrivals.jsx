@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import API_URL from "@/lib/api";
 
 const NewArrivals = () => {
     const [books, setBooks] = useState([]);
@@ -10,27 +11,22 @@ const NewArrivals = () => {
 
     useEffect(() => {
         const getLatestBooks = async () => {
-            try {
-                const response = await fetch("http://localhost:5000/books");
-                const result = await response.json();
+            const response = await fetch(`${API_URL}/books`);
+            const result = await response.json();
 
-                if (response.ok) {
-                    const latestBooks = [...result]
-                        .sort(
-                            (a, b) =>
-                                new Date(b.createdAt) - new Date(a.createdAt)
-                        )
-                        .slice(0, 6);
+            if (response.ok) {
+                const latestBooks = [...result]
+                    .sort(
+                        (a, b) =>
+                            new Date(b.createdAt) - new Date(a.createdAt)
+                    )
+                    .slice(0, 6);
 
-                    setBooks(latestBooks);
-                }
-            } catch (error) {
-                console.log("Failed to load books:", error);
-            } finally {
-                setLoading(false);
+                setBooks(latestBooks);
             }
-        };
 
+            setLoading(false);
+        };
         getLatestBooks();
     }, []);
 

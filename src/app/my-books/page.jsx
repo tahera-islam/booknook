@@ -5,6 +5,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
 import Link from "next/link";
+import API_URL from "@/lib/api";
 
 const MyBooksPage = () => {
     const [books, setBooks] = useState([]);
@@ -21,7 +22,7 @@ const MyBooksPage = () => {
                 return;
             }
 
-            const response = await fetch("http://localhost:5000/my-books", {
+            const response = await fetch(`${API_URL}/my-books`, {
                 headers: {
                     Authorization: `Bearer ${data.token}`,
                 },
@@ -49,7 +50,7 @@ const MyBooksPage = () => {
         }
 
         const response = await fetch(
-            `http://localhost:5000/books/${selectedBook._id}`,
+            `${API_URL}/books/${selectedBook._id}`,
             {
                 method: "DELETE",
                 headers: {

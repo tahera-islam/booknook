@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
+import API_URL from "@/lib/api";
 
 const BookDetailsContent = () => {
     const params = useParams();
@@ -25,7 +26,7 @@ const BookDetailsContent = () => {
             return;
         }
 
-        const response = await fetch("http://localhost:5000/borrows", {
+        const response = await fetch(`${API_URL}/books/${id}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -51,7 +52,7 @@ const BookDetailsContent = () => {
     useEffect(() => {
         const getBook = async () => {
             const response = await fetch(
-                `http://localhost:5000/books/${bookId}`
+                `${API_URL}/books/${bookId}`
             );
 
             const result = await response.json();

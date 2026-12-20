@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState, Suspense } from "react";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
+import API_URL from "@/lib/api";
 
 const EditBookContent = () => {
     const params = useParams();
@@ -21,7 +22,7 @@ const EditBookContent = () => {
     useEffect(() => {
         const getBook = async () => {
             const response = await fetch(
-                `http://localhost:5000/books/${bookId}`
+                `${API_URL}/books/${bookId}`
             );
 
             const result = await response.json();
@@ -65,7 +66,7 @@ const EditBookContent = () => {
         }
 
         const response = await fetch(
-            `http://localhost:5000/books/${bookId}`,
+            `${API_URL}/books/${bookId}`,
             {
                 method: "PATCH",
                 headers: {

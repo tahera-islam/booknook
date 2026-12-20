@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
 import { toast } from "sonner";
+import API_URL from "@/lib/api";
 
 const MyBorrowsPage = () => {
     const [borrows, setBorrows] = useState([]);
@@ -20,7 +21,7 @@ const MyBorrowsPage = () => {
                 return;
             }
 
-            const response = await fetch("http://localhost:5000/borrows", {
+            const response = await fetch(`${API_URL}/borrows`, {
                 headers: {
                     Authorization: `Bearer ${tokenData.token}`,
                 },
@@ -49,7 +50,7 @@ const MyBorrowsPage = () => {
         }
 
         const response = await fetch(
-            `http://localhost:5000/borrows/${borrowId}`,
+            `${API_URL}/borrows/${borrowId}`, 
             {
                 method: "DELETE",
                 headers: {

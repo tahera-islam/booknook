@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import API_URL from "@/lib/api";
 
 const BooksPage = () => {
     const [books, setBooks] = useState([]);
@@ -11,7 +12,7 @@ const BooksPage = () => {
     useEffect(() => {
         document.title = "BookNook | All Books";
         const getBooks = async () => {
-            const response = await fetch("http://localhost:5000/books");
+            const response = await fetch(`${API_URL}/books`);
             const result = await response.json();
 
             if (response.ok) {
